@@ -1,0 +1,32 @@
+Home Page — highlights club intro, logo image, latest news/events
+
+About Us + Join Us — mission, vision, and executive committee info
+
+Events — upcoming/past events with photos
+
+Gallery — showcase cultural nights, celebrations, etc.
+
+Contact / Socials — contact info, email form, social links
+
+Sponsors & Donation — Sponsors logos, names with Donation Options
+
+
+Element,Color Code & Name,Usage Description
+Primary Background,#001d1d (Almost Black),The main background. It makes the oranges and bright greens glow.
+Secondary Background,#004f26 (Forest Green),"Use for headers, footers, or distinct section blocks to break up the black."
+Primary Font,#ffeac8 (Cream),Main body text. Much easier on the eyes than pure white on a dark background.
+Heading Font,#ffeac8 (Cream) or #e36f04 (Tiger Orange),"Use Cream for standard headings, use Orange for very impactful hero titles."
+Primary Button (CTA),BG: #db280a (Crimson Red)Text: #ffeac8 (Cream),This red-orange pops incredibly well against the dark background for primary actions.
+Secondary Button,BG: #047338 (Kelly Green)Text: #ffeac8 (Cream),A solid green button for secondary actions.
+Borders/Dividers,#004f26 (Forest Green),Subtle lines to separate content sections without being distracting.
+Accents/Icons,#e36f04 (Tiger Orange),"Use for icons, checkmarks, or active navigation states."
+
+Element,Description,Hex Code
+Tiger Orange,Primary Accent / Home Button,#FF8C00
+Dark Ash,Component Backgrounds,#1A1A1A
+Deep Sidebar,Sidebar Background,#121212
+Cream White,Primary Typography,#F5F5F3
+Member Red,Danger / Member Stats,#FF4D4D
+Event Green,Success / Event Stats,#2ECC71
+Sponsor Orange,Sponsor Stats,#F39C12
+Student Blue,Info / Student Stats,#3498DB

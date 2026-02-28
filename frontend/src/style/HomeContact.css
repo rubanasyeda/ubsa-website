@@ -1,0 +1,174 @@
+/* --- SECTION CONTAINER & FIXED BG --- */
+.hcon-section {
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  overflow: hidden;
+}
+
+.hcon-fixed-bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--tiger-bg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Parallax logic */
+  z-index: -2;
+}
+
+.hcon-overlay-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, 
+    rgba(0, 0, 0, 0.636) 0%, 
+    rgba(0, 30, 20, 0.5) 50%, 
+    rgba(0, 0, 0, 0.364) 100%);
+  z-index: -1;
+}
+
+.hcon-container {
+  width: 100%;
+  max-width: 950px; /* Small/Compact card container */
+  z-index: 10;
+}
+
+/* --- 50/50 COMPACT GLASS CARD --- */
+.hcon-glass-card {
+  display: flex;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+}
+
+/* --- LEFT HALF (DETAILS) --- */
+.hcon-details-side {
+  flex: 1;
+  padding: 4rem;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hcon-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ffeac8; /* Cream */
+  margin-bottom: 0.5rem;
+  white-space: nowrap; /* Forces same line */
+}
+
+.hcon-highlight { color: #db280a; } /* Brand Red */
+
+.hcon-subtitle {
+  color: rgba(255, 234, 200, 0.6);
+  font-size: 1rem;
+  margin-bottom: 3rem;
+}
+
+.hcon-info-stack { display: flex; align-items: center; gap: 15; }
+.hcon-info-item { display: flex; align-items: center; gap: 15px; }
+
+.hcon-title-link {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+
+.hcon-title-link:hover .hcon-title {
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+.hcon-icon-box {
+  width: 48px;
+  height: 48px;
+  background: rgba(219, 40, 10, 0.1);
+  border: 1px solid rgba(219, 40, 10, 0.4);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #db280a;
+  font-size: 1.3rem;
+}
+
+.hcon-info-text strong { display: block; color: #ffeac8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+.hcon-info-text p { color: rgba(255, 234, 200, 0.8); font-size: 1rem; margin: 0; }
+
+/* --- RIGHT HALF (FIELDS) --- */
+.hcon-form-side {
+  flex: 1;
+  padding: 4rem;
+  background: rgba(255, 255, 255, 0.01);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hcon-input-group { margin-bottom: 1.2rem; }
+
+.hcon-input-group input,
+.hcon-input-group textarea {
+  width: 100%;
+  padding: 1.1rem;
+  background: #121616; /* Ash Grey Input */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  color: #ffeac8;
+  font-size: 1rem;
+  /* Deep Inset Shadow for Depth */
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+.hcon-input-group input:focus,
+.hcon-input-group textarea:focus {
+  outline: none;
+  background: #1a1e1e;
+  border-color: #db280a;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6), 0 0 15px rgba(219, 40, 10, 0.1);
+}
+
+/* --- BUTTON: WHITE FILL / RED TEXT POP --- */
+.hcon-btn-pop {
+  width: 100%;
+  padding: 1.1rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffeac8;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hcon-btn-pop:hover:not(:disabled) {
+  background: #ffffff; /* White Fill */
+  color: #db280a; /* Red Text */
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+  border-color: #fff;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 850px) {
+  .hcon-glass-card { flex-direction: column; }
+  .hcon-details-side, .hcon-form-side { padding: 3rem 2rem; }
+  .hcon-title { white-space: normal; text-align: center; }
+  .hcon-subtitle, .hcon-info-item { justify-content: center; text-align: center; }
+  .hcon-info-item { flex-direction: column; }
+}

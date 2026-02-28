@@ -1,0 +1,211 @@
+/* ============================================================
+   --- 1. SECTION LAYOUT & BACKGROUND ---
+   ============================================================ */
+.home-gallery-section {
+    position: relative;
+    padding: 80px 20px;
+    width: 100%;
+    background: #050505; /* Deep black base */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Background Blur Effect */
+.home-gallery-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* Replace with your actual BG image path */
+    background: radial-gradient(circle at center, rgba(211, 47, 47, 0.15) 0%, transparent 70%);
+    z-index: 0;
+}
+
+.home-gallery-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1600px;
+    text-align: center;
+}
+
+/* ============================================================
+   --- 2. TYPOGRAPHY ---
+   ============================================================ */
+.home-gallery-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 50px;
+    letter-spacing: 4px;
+}
+
+.highlight {
+    color: #d32f2f;
+    text-shadow: 0 0 20px rgba(211, 47, 47, 0.5);
+}
+
+/* ============================================================
+   --- 3. THE VIEWPORT & BELT ---
+   ============================================================ */
+
+/* This acts as the "Window" that only shows 5 photos */
+.gallery-stage-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 40px 0;
+}
+
+.gallery-flex-container {
+    display: flex;
+    gap: 20px;
+    width: 120%; /* Wider than viewport to hold the "entering" image */
+    height: 550px;
+    align-items: stretch;
+    /* Initial offset so we don't see the 'exiting-node' (index 0) */
+    transform: translateX(calc(-15%)); 
+    will-change: transform;
+}
+
+/* ============================================================
+   --- 4. PHOTO COLUMN STYLES ---
+   ============================================================ */
+.gallery-glass-col {
+    position: relative;
+    flex: 1; /* Standard size for 4 of the 5 visible photos */
+    min-width: 150px;
+    border-radius: 25px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    filter: brightness(0.3) grayscale(0.6);
+    transition: filter 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.glass-inner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.8));
+    opacity: 0.5;
+}
+
+/* The FEATURED (Center) Image */
+.gallery-glass-col.current-active {
+    flex: 4; /* Takes up much more space */
+    filter: brightness(1) grayscale(0);
+    border-color: #d32f2f;
+    box-shadow: 0 15px 50px rgba(211, 47, 47, 0.3);
+}
+
+/* ============================================================
+   --- 5. PUSH & FADE ANIMATIONS ---
+   ============================================================ */
+
+/* Triggered when React starts the transition */
+.stage-transition {
+    /* Slide the whole belt left by one slot width */
+    animation: pushBeltLeft 1s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+/* Ensure individual columns don't use 'transition' during 'animation' to avoid jitter */
+.stage-transition .gallery-glass-col {
+    transition: none !important;
+}
+
+/* Shrink the current big one */
+.stage-transition .current-active {
+    animation: pushShrink 1s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+/* Grow the next one */
+.stage-transition .next-active {
+    animation: pushGrow 1s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+/* Fade out the one leaving the screen */
+.stage-transition .exiting-node {
+    animation: pushFadeOut 1s ease forwards;
+}
+
+/* Fade in the one entering the screen */
+.stage-transition .entering-node {
+    animation: pushFadeIn 1s ease forwards;
+}
+
+/* ============================================================
+   --- 6. KEYFRAMES ---
+   ============================================================ */
+
+@keyframes pushBeltLeft {
+    from { transform: translateX(calc(-15%)); }
+    to { transform: translateX(calc(-30%)); }
+}
+
+@keyframes pushShrink {
+    from { flex: 4; filter: brightness(1) grayscale(0); }
+    to { flex: 1; filter: brightness(0.3) grayscale(0.6); }
+}
+
+@keyframes pushGrow {
+    from { flex: 1; filter: brightness(0.3) grayscale(0.6); }
+    to { flex: 4; filter: brightness(1) grayscale(0); border-color: #d32f2f; }
+}
+
+@keyframes pushFadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes pushFadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   --- 7. UI ELEMENTS ---
+   ============================================================ */
+.gallery-btn-container {
+    margin-top: 50px;
+}
+
+.view-gallery-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 40px;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #d32f2f;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.view-gallery-btn:hover {
+    background: #d32f2f;
+    box-shadow: 0 0 20px rgba(211, 47, 47, 0.4);
+    transform: translateY(-3px);
+}
+
+/* ============================================================
+   --- 8. RESPONSIVENESS ---
+   ============================================================ */
+@media (max-width: 1024px) {
+    .gallery-flex-container { height: 400px; }
+    .gallery-glass-col.current-active { flex: 3; }
+}
+
+@media (max-width: 768px) {
+    .gallery-flex-container { height: 320px; gap: 10px; }
+    .gallery-glass-col { min-width: 60px; border-radius: 15px; }
+    .gallery-glass-col.current-active { flex: 4; }
+    .home-gallery-title { font-size: 1.8rem; }
+}

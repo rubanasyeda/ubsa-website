@@ -1,0 +1,203 @@
+/* --- 1. COMPONENT CONTAINER (FIXED FRAME) --- */
+.add-event-integrated-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;           /* Fill dashboard height exactly */
+  width: 100%;
+  max-width: 950px;       /* Optimized for dashboard width */
+  margin: 0 auto;
+  overflow: hidden;       /* Absolute scroll kill */
+  gap: 12px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 2. HEADER SECTION --- */
+.event-page-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;         /* Prevent header from squishing */
+}
+
+.event-page-header h2 {
+  color: #ff8c00;         /* Tiger Orange */
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- 3. THE FORM CARD --- */
+.event-form-card {
+  background: #1a1a1a;    /* Dark Ash */
+  padding: 1.5rem 2.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  
+  flex: 1;                /* Fill remaining page height */
+  display: flex;
+  flex-direction: column;
+  min-height: 0;          /* Critical for flex-child logic */
+}
+
+.event-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between; /* Spreads fields to fill page vertically */
+}
+
+/* --- 4. DYNAMIC TRI-COLUMN ROW --- */
+.form-row-triple {
+  display: grid;
+  /* repeat(3, 1fr) ensures perfectly dynamic 33% width columns */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 20px;              /* High-end spacing between fields */
+  width: 100%;
+}
+
+
+
+.field-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;           /* Prevents grid blowout */
+}
+
+/* --- 5. PREMIUM LONG FIELDS (48px) --- */
+.event-form-card label, .input-label-mini {
+  color: #ff8c00;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.event-form-card input, 
+.event-form-card select, 
+.event-form-card textarea {
+  width: 100%;
+  height: 48px;           /* Tall, premium interactive zone */
+  padding: 0 15px;
+  background: #000;       /* True Black */
+  border: 2px solid #333;
+  color: #fff;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.event-form-card textarea {
+  height: 75px;           /* Adjusted to maintain page fit */
+  padding: 12px 15px;
+  resize: none;           /* Disables manual resizing to protect layout */
+}
+
+/* Input Focus States */
+.event-form-card input:focus, 
+.event-form-card select:focus, 
+.event-form-card textarea:focus {
+  border-color: #ff8c00;
+  background: #050505;
+  outline: none;
+  box-shadow: 0 0 15px rgba(255, 140, 0, 0.1);
+}
+
+/* --- 6. DASHED MEDIA UPLOAD --- */
+.file-upload-container {
+  margin-top: 5px;
+}
+
+.file-drop-area-mini {
+  border: 2px dashed #333;
+  height: 65px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  color: #888;
+  transition: 0.3s;
+}
+
+.file-drop-area-mini:hover {
+  border-color: #ff8c00;
+  background: rgba(255, 140, 0, 0.05);
+  color: #ff8c00;
+}
+
+.image-preview-wrapper-mini {
+  position: relative;
+  height: 65px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #333;
+}
+
+.image-preview-wrapper-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-img-btn-mini {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  background: rgba(255, 77, 77, 0.9);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- 7. DEPLOY BUTTON --- */
+.btn-submit-event-compact {
+  height: 54px;           /* Large, high-priority button */
+  background: #000;
+  color: #ff8c00;
+  border: 2px solid #ff8c00;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.btn-submit-event-compact:hover {
+  background: #ff8c00;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 140, 0, 0.2);
+}
+
+/* --- 8. FEEDBACK --- */
+.status-msg-mini {
+  background: rgba(46, 204, 113, 0.1);
+  color: #2ecc71;
+  padding: 8px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 1px solid rgba(46, 204, 113, 0.2);
+}

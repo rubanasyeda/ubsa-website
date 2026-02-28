@@ -1,0 +1,70 @@
+:root {
+  /* --- UBSA 2025 Color Palette --- */
+  
+  /* Backgrounds */
+  --bg-main:   #001d1d; /* Almost Black - Main Background */
+  --bg-sec:    #004f26; /* Forest Green - Secondary Blocks/Borders */
+  
+  /* Typography */
+  --text-main: #ffeac8; /* Cream - Primary Text */
+  --text-mute: rgba(255, 234, 200, 0.7); /* Muted Cream */
+  
+  /* Headings */
+  --head-main: #e36f04; /* Tiger Orange - Hero Titles */
+  --head-sub:  #ffeac8; /* Cream - Standard Headings */
+  
+  /* Buttons & Accents */
+  --btn-pri:   #db280a; /* Crimson Red - Primary CTA */
+  --btn-sec:   #047338; /* Kelly Green - Secondary Buttons/Tags */
+  --accent:    #e36f04; /* Tiger Orange - Icons/Highlights */
+} 
+
+/* Global Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+}
+
+/* Typography Reset */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--head-sub);
+  margin-bottom: 1rem;
+}
+
+a { 
+  text-decoration: none; 
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Utility Class for Crimson Accent */
+.text-red {
+  color: var(--btn-pri);
+}
+
+/* Utility Class for Tiger Accent */
+.text-orange {
+  color: var(--accent);
+}

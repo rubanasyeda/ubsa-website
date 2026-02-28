@@ -1,0 +1,222 @@
+/* src/style/Contact.css */
+
+/* --- 1. PAGE LAYOUT & BACKGROUND --- */
+.contact-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 140px 2rem 5rem;
+  color: #fdfaf5;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.contact-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--contact-bg) no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+  z-index: -2;
+}
+
+.contact-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #001a1a 0%,
+    rgba(0, 40, 30, 0.72) 15%,
+    rgba(0, 0, 0, 0) 50%,
+    rgba(0, 40, 30, 0.72) 85%,
+    #001a1a 100%
+  );
+  z-index: -1;
+}
+
+/* --- 2. HERO --- */
+.contact-hero {
+  text-align: center;
+  margin-bottom: 4rem;
+  z-index: 10;
+}
+
+.page-title {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 900;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.text-highlight {
+  color: #ff1111;
+  text-shadow: 0 0 20px rgba(255, 17, 17, 0.6);
+}
+
+.page-subtitle {
+  font-size: 1.08rem;
+  opacity: 0.9;
+  max-width: 620px;
+  margin: 0 auto;
+  color: #c8ffe6;
+  letter-spacing: 0.5px;
+  line-height: 1.7;
+}
+
+/* --- 3. CONTAINER / GLASS CARD --- */
+.contact-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  z-index: 10;
+}
+
+.simple-contact-container {
+  display: flex;
+  justify-content: center;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+.simple-contact-card {
+  width: min(100%, 760px);
+  padding: 3rem;
+  text-align: center;
+}
+
+/* --- 4. INFO SECTION --- */
+.info-title {
+  color: #00ff95;
+  margin-bottom: 2.5rem;
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .75rem;
+  margin-bottom: 2rem;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-item .icon {
+  font-size: 1.4rem;
+  color: #ff1111;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.info-text h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #00ff95;
+  margin: 0 0 0.35rem;
+}
+
+.info-text p,
+.info-text a {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 300;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  line-height: 1.6;
+}
+
+.info-text a:hover {
+  color: #ff1111;
+}
+
+/* --- 5. OPTIONAL SOCIAL ICON ROW --- */
+.social-links-contact {
+  margin-top: 2.5rem;
+}
+
+.social-links-contact h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: #00ff95;
+  margin-bottom: 1.25rem;
+  letter-spacing: 1px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 1.8rem;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #ff1111;
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 10px #ff1111);
+}
+
+/* --- 6. MOBILE --- */
+@media (max-width: 968px) {
+  .contact-page {
+    padding: 100px 1rem 3rem;
+  }
+
+  .contact-hero {
+    margin-bottom: 2.5rem;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 1rem;
+  }
+
+  .glass-panel {
+    border-radius: 20px;
+  }
+
+  .simple-contact-card {
+    padding: 2rem 1.25rem;
+  }
+
+  .info-item {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-item .icon {
+    font-size: 1.2rem;
+  }
+
+  .info-text p,
+  .info-text a {
+    font-size: 0.98rem;
+  }
+}

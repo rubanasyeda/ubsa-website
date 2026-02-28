@@ -1,0 +1,227 @@
+/* ================================
+   MODAL OVERLAY
+================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  padding: 20px;
+}
+
+/* ================================
+   MODAL CONTAINER
+================================ */
+.sponsor-form-glass {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh; /* Prevents modal from leaving screen */
+  padding: 2.5rem;
+  border-radius: 26px;
+  background: rgba(15, 15, 15, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+  overflow-y: auto; /* Allows scrolling if content is long */
+  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ================================
+   IMAGE UPLOAD & PREVIEW FIX
+================================ */
+.file-input-custom {
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.image-preview-container {
+  margin-top: 15px;
+  width: 100%;
+  height: 160px; /* Fixed height prevents "turning big" */
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.form-image-preview {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Ensures logo fits inside the box */
+  padding: 10px;
+  animation: previewIn 0.4s ease;
+}
+
+@keyframes previewIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ================================
+   CLOSE BUTTON
+================================ */
+.close-x {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.close-x:hover { color: #fff; transform: rotate(90deg); }
+
+/* ================================
+   TYPOGRAPHY
+================================ */
+.sponsor-form-glass h2 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.step-indicator {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #90ee90;
+  letter-spacing: 1px;
+  margin-bottom: 1.8rem;
+}
+
+/* ================================
+   FORM ELEMENTS
+================================ */
+.form-group-modal {
+  margin-bottom: 1.2rem;
+}
+
+.form-group-modal label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+
+.form-group-modal label svg { color: #e36f04; }
+
+.form-group-modal input,
+.form-group-modal textarea,
+.form-group-modal select {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.95rem;
+  transition: 0.2s;
+}
+
+.form-group-modal input:focus,
+.form-group-modal textarea:focus {
+  outline: none;
+  border-color: #e36f04;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ================================
+   PAYMENT OPTIONS
+================================ */
+.payment-instruction {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #666;
+  text-transform: uppercase;
+  margin: 1.5rem 0 0.8rem;
+}
+
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pay-option:hover { background: rgba(255, 255, 255, 0.06); }
+
+.pay-option.selected {
+  border-color: #e36f04;
+  background: rgba(227, 111, 4, 0.1);
+}
+
+.pay-option svg { font-size: 1.3rem; color: #e36f04; }
+
+.pay-text { display: flex; flex-direction: column; }
+.pay-text span { font-size: 0.95rem; font-weight: 700; }
+.pay-text small { font-size: 0.7rem; color: #777; }
+
+/* ================================
+   ACTION BUTTONS
+================================ */
+.btn-next, .btn-final {
+  width: 100%;
+  padding: 15px;
+  margin-top: 1rem;
+  border-radius: 12px;
+  border: none;
+  background: #e36f04;
+  color: #fff;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-next:hover, .btn-final:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 10px 25px rgba(227, 111, 4, 0.4);
+}
+
+.btn-back {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-back:hover { color: #fff; }
+
+/* Custom Scrollbar for Modal */
+.sponsor-form-glass::-webkit-scrollbar {
+  width: 6px;
+}
+.sponsor-form-glass::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}

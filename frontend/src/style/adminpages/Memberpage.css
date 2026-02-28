@@ -1,0 +1,255 @@
+/* --- 1. COMPONENT INTEGRATION --- */
+.members-integrated-view {
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+    gap: 20px;
+    animation: fadeIn 0.4s ease-out;
+    overflow: hidden; /* Prevents outer scroll */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 2. HEADER SECTION (PINNED SPLIT) --- */
+.members-page-header {
+    display: flex;
+    justify-content: space-between; /* Pushes text left, button right */
+    align-items: center;            /* Centers button vertically with title */
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+}
+
+.header-text h2 {
+    color: var(--tiger-orange);
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-text p {
+    margin: 4px 0 0 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* --- 3. COMPACT BROADCAST BUTTON --- */
+.broadcast-action-btn {
+    /* Dynamics */
+    display: inline-flex;      /* Only takes up content width */
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    
+    /* Small Size */
+    padding: 6px 16px;         /* Tight vertical/horizontal padding */
+    height: 36px;              /* Compact fixed height */
+    min-width: 120px;
+    
+    /* Styling */
+    background: #000000;
+    color: var(--tiger-orange);
+    border: 1.5px solid var(--tiger-orange);
+    border-radius: 8px;
+    
+    /* Typography */
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;       /* Prevents text from breaking into 2 lines */
+    
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.broadcast-action-btn:hover {
+    background: var(--tiger-orange);
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3);
+}
+
+/* --- 4. TOP GRID (Chart & Search) --- */
+.members-top-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.glass-card {
+    background: #1A1A1A; /* Dark Ash */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-title {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- 5. SEARCH ENGINE (HIGH CONTRAST) --- */
+.search-filter-card h3 {
+    color: var(--tiger-orange);
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.search-wrapper input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px 0 45px;
+    background: #121212;
+    border: 2px solid #333333;
+    border-radius: 12px;
+    color: #F5F5F3;
+    font-size: 0.95rem;
+    transition: 0.4s;
+}
+
+.search-wrapper .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--tiger-orange);
+    font-size: 1rem;
+    z-index: 2;
+}
+
+/* High Contrast Focus State */
+.search-wrapper input:focus {
+    background: #FFFFFF; 
+    color: #000000;      
+    border-color: #000000;
+    outline: none;
+}
+
+.search-wrapper input:focus + .search-icon {
+    color: #000000; 
+}
+
+.search-hint {
+    font-size: 0.75rem;
+    color: #FFFFFF;
+    font-weight: 700;
+    background: rgba(255, 140, 0, 0.15);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--tiger-orange);
+}
+
+/* --- 6. DIRECTORY TABLE (FIXED SCROLL) --- */
+.members-table-viewport {
+    flex: 1; /* Fills remaining space */
+    background: #1A1A1A; 
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow-y: auto; /* Internal scroll only */
+    min-height: 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Dashboard Scrollbar */
+.members-table-viewport::-webkit-scrollbar { width: 6px; }
+.members-table-viewport::-webkit-scrollbar-thumb { 
+    background: #333; 
+    border-radius: 10px; 
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    position: sticky;
+    top: 0;
+    background: #121212; 
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    z-index: 10;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 0.9rem;
+}
+
+.admin-table tr:hover {
+    background: rgba(255, 140, 0, 0.03); 
+}
+
+.selected-row {
+    background: rgba(255, 140, 0, 0.08) !important;
+}
+
+/* --- 7. DATA TAGS --- */
+.dept-tag {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: var(--sponsor-orange);
+    border: 1px solid rgba(243, 156, 18, 0.2);
+}
+
+.id-code {
+    color: var(--tiger-orange); 
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+}
+
+.delete-row-btn {
+    background: transparent;
+    border: none;
+    color: var(--member-red);
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 1rem;
+}
+
+.delete-row-btn:hover {
+    transform: scale(1.2);
+    filter: brightness(1.5);
+}
+
+/* Checkbox Style */
+.member-checkbox {
+    cursor: pointer;
+    accent-color: var(--tiger-orange);
+    width: 16px;
+    height: 16px;
+}
